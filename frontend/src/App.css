@@ -1,0 +1,20 @@
+body { margin: 0; font-family: Arial, sans-serif; background: #f1f8e9; color: #1b1b1b; }
+.nav { background: #2e7d32; color: white; padding: 12px 24px; display: flex;
+       justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.nav h2 { margin: 0; }
+.nav a { color: white; margin-left: 20px; text-decoration: none; font-weight: bold; }
+.container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.card { background: white; border-radius: 10px; padding: 16px; margin-bottom: 16px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+button { background: #2e7d32; color: white; border: none; padding: 10px 16px;
+         border-radius: 6px; font-size: 16px; cursor: pointer; margin: 4px 4px 4px 0; }
+button:hover { background: #1b5e20; }
+input, select { padding: 10px; font-size: 16px; margin: 6px 0; width: 100%;
+                box-sizing: border-box; border: 1px solid #bbb; border-radius: 6px; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 12px; color: white;
+         font-weight: bold; font-size: 14px; }
+.low { background: #43a047; } .medium { background: #f9a825; } .high { background: #e53935; }
+.steps { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.step { flex: 1; min-width: 90px; text-align: center; padding: 10px 4px; border-radius: 6px;
+        background: #e0e0e0; font-size: 13px; }
+.step.done { background: #2e7d32; color: white; }
