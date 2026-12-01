@@ -1,32 +1,33 @@
 import { useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import Farmer from "./Farmer";
-import Track from "./Track";
-import Officer from "./Officer";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { T } from "./i18n";
+import Navbar from "./components/Navbar";
+import BookPage from "./pages/BookPage";
+import TrackPage from "./pages/TrackPage";
+import MyBookingsPage from "./pages/MyBookingsPage";
+import LoginPage from "./pages/LoginPage";
+import OfficerPage from "./pages/OfficerPage";
 import "./App.css";
 
 export default function App() {
   const [lang, setLang] = useState("en");
+  const [loggedIn, setLoggedIn] = useState(!!sessionStorage.getItem("officerKey"));
   const t = T[lang];
+
+  const login = (key) => { sessionStorage.setItem("officerKey", key); setLoggedIn(true); };
+  const logout = () => { sessionStorage.removeItem("officerKey"); setLoggedIn(false); };
+
   return (
     <BrowserRouter>
-      <nav className="nav">
-        <h2>🌾 {t.title}</h2>
-        <div>
-          <Link to="/">{t.book}</Link>
-          <Link to="/track">{t.track}</Link>
-          <Link to="/officer">{t.officer}</Link>
-          <button className="lang" onClick={() => setLang(lang === "en" ? "hi" : "en")}>
-            {lang === "en" ? "हिंदी" : "English"}
-          </button>
-        </div>
-      </nav>
+      <Navbar t={t} lang={lang} setLang={setLang} loggedIn={loggedIn} onLogout={logout} />
       <div className="container">
         <Routes>
-          <Route path="/" element={<Farmer t={t} />} />
-          <Route path="/track" element={<Track t={t} />} />
-          <Route path="/officer" element={<Officer t={t} />} />
+          <Route path="/" element={<BookPage t={t} />} />
+          <Route path="/track" element={<TrackPage t={t} />} />
+          <Route path="/my" element={<MyBookingsPage t={t} />} />
+          <Route path="/officer"
+                 element={loggedIn ? <OfficerPage t={t} onLogout={logout} />
+                                   : <LoginPage t={t} onLogin={login} />} />
         </Routes>
       </div>
     </BrowserRouter>
